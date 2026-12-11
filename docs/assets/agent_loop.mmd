@@ -1,0 +1,10 @@
+flowchart LR
+    Q["Question"] --> M["LLM chooses<br/>next action"]
+    M -->|search| S["BM25 search"]
+    M -->|read| R["Read full doc"]
+    S --> O["Observation"]
+    R --> O
+    O --> M
+    M -->|finish| V{"Code checks:<br/>citations, numbers,<br/>conflicts, budget"}
+    V -->|rejected| O
+    V -->|accepted| A["Cited answer<br/>+ trace"]

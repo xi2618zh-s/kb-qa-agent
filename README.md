@@ -13,6 +13,8 @@ Employees ask questions about company policies and product FAQs. When documents 
 
 The model drives a ReAct loop: it chooses to search, read a full document, rewrite the query or finish. The program runs the tools and **checks every final answer**: citations must be verbatim text read in this turn, a conflict must cite two documents, every number must have a source, and the loop has hard step limits.
 
+<p align="center"><img src="docs/assets/agent_loop.png" width="720" alt="Agent loop: the model chooses actions, the code checks the final answer"></p>
+
 ## Results
 
 | Check | Result |
